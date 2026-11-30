@@ -24,12 +24,11 @@ public class EquipamentoDAO implements EquipamentoRepositorio {
 
     private void criarTabela() throws DAOException {
         String sql = "CREATE TABLE IF NOT EXISTS equipamento ("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + "patrimonio TEXT NOT NULL UNIQUE,"
-                + "nome TEXT NOT NULL,"
-                + "fabricante TEXT NOT NULL,"
-                + "tipo TEXT NOT NULL,"
-                + "status TEXT NOT NULL)";
+        + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        + "patrimonio TEXT NOT NULL UNIQUE,"
+        + "nome TEXT NOT NULL,"
+        + "fabricante TEXT NOT NULL,"
+        + "tipo TEXT NOT NULL)";
 
         try (Connection conexao = Conexao.conectar();
              Statement comando = conexao.createStatement()) {
@@ -41,8 +40,8 @@ public class EquipamentoDAO implements EquipamentoRepositorio {
 
     @Override
     public boolean salvar(Equipamento equipamento) throws DAOException {
-        String sql = "INSERT INTO equipamento (patrimonio, nome, fabricante, tipo, status) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO equipamento (patrimonio, nome, fabricante, tipo) "
+                + "VALUES (?, ?, ?, ?)";
 
         try (Connection conexao = Conexao.conectar();
              PreparedStatement comando = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -51,7 +50,7 @@ public class EquipamentoDAO implements EquipamentoRepositorio {
             comando.setString(2, equipamento.getNome());
             comando.setString(3, equipamento.getFabricante());
             comando.setString(4, equipamento.getTipo());
-            comando.setString(5, equipamento.getStatus());
+        
             comando.executeUpdate();
 
             try (ResultSet chavesGeradas = comando.getGeneratedKeys()) {
@@ -79,11 +78,11 @@ public List<Equipamento> listar() throws DAOException {
             String patrimonio = resultado.getString("patrimonio");
             String nome = resultado.getString("nome");
             String fabricante = resultado.getString("fabricante");
-            String status = resultado.getString("status");
+           
 
             // O tipo gravado no banco indica qual subclasse recriar
             Equipamento equipamento = criarEquipamento(
-                    id, tipo, patrimonio, nome, fabricante, status);
+                    id, tipo, patrimonio, nome, fabricante);
 
             equipamentos.add(equipamento);
         }
@@ -95,15 +94,15 @@ public List<Equipamento> listar() throws DAOException {
 }
 
 private Equipamento criarEquipamento(int id, String tipo, String patrimonio,
-                                     String nome, String fabricante, String status)
+                                     String nome, String fabricante)
         throws EquipamentosException {
     switch (tipo) {
         case "Centrífuga":
-            return new Centrifuga(id, patrimonio, nome, fabricante, status);
+            return new Centrifuga(id, patrimonio, nome, fabricante);
         case "Microscópio":
-            return new Microscopio(id, patrimonio, nome, fabricante, status);
+            return new Microscopio(id, patrimonio, nome, fabricante);
         case "Autoclave":
-            return new Autoclave(id, patrimonio, nome, fabricante, status);
+            return new Autoclave(id, patrimonio, nome, fabricante);
         default:
             throw new EquipamentosException("Tipo de equipamento inválido no banco: " + tipo);
     }

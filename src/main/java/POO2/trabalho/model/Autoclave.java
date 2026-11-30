@@ -3,9 +3,9 @@ package POO2.trabalho.model;
 import POO2.trabalho.exception.EquipamentosException;
 
 public class Autoclave extends Equipamento {
-    public Autoclave(int id, String patrimonio, String nome, String fabricante, String status)
+    public Autoclave(int id, String patrimonio, String nome, String fabricante)
             throws EquipamentosException {
-        super(id, patrimonio, nome, fabricante, status);
+        super(id, patrimonio, nome, fabricante);
     }
 
     @Override

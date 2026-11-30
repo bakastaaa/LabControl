@@ -48,31 +48,31 @@ public class EquipamentoControlador {
 
     private Equipamento criarEquipamento() throws EquipamentosException {
         String tipo = visao.getTipo();
-
+    
         switch (tipo) {
             case "Centrífuga":
                 return new Centrifuga(
                         0,
                         visao.getPatrimonio(),
                         visao.getNomeEquipamento(),
-                        visao.getFabricante(),
-                        visao.getStatusEquipamento()
+                        visao.getFabricante()
+                     
                 );
             case "Microscópio":
                 return new Microscopio(
                         0,
                         visao.getPatrimonio(),
                         visao.getNomeEquipamento(),
-                        visao.getFabricante(),
-                        visao.getStatusEquipamento()
+                        visao.getFabricante()
+                        
                 );
             case "Autoclave":
                 return new Autoclave(
                         0,
                         visao.getPatrimonio(),
                         visao.getNomeEquipamento(),
-                        visao.getFabricante(),
-                        visao.getStatusEquipamento()
+                        visao.getFabricante()
+                       
                 );
             default:
                 throw new IllegalArgumentException("Tipo de equipamento inválido.");
