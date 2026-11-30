@@ -42,29 +42,7 @@ public class EstoqueControlador {
     private void adicionarAcoes() {
 
         visao.addAcaoCadastrar(e -> cadastrar());
-        visao.addAcaoAtualizar(e -> atualizar());
-        visao.addAcaoExcluir(e -> excluir());
-        visao.addAcaoLimpar(e -> visao.limparCampos());
-
-        // Busca usando DocumentListener
-        visao.addBusca(new DocumentListener() {
-
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                buscar();
-            }
-
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                buscar();
-            }
-
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                buscar();
-            }
-        });
-
+      
         // Seleção da tabela
         visao.addSelecaoTabela(e -> {
             if (!e.getValueIsAdjusting()) {
@@ -153,7 +131,21 @@ public class EstoqueControlador {
                     "Quantidade ou estoque mínimo inválido!");
         }
     }
+        private void atualizarTabela() {
 
+        try {
+
+            lista = repositorio.buscarTodos();
+
+            Collections.sort(lista);
+
+            visao.atualizarTabela(lista);
+
+        } catch (DAOException e) {
+            visao.apresentarMensagem(e.getMessage());
+        }
+    }
+    
     private void cadastrar() {
 
         try {
@@ -213,68 +205,6 @@ public class EstoqueControlador {
             visao.apresentarMensagem(e.getMessage());
         }
     }
-
-    private void excluir() {
-
-        try {
-
-            String lote = visao.getLoteSelecionado();
-
-            if (lote == null) {
-                throw new ValidacaoException(
-                        "Selecione um item para excluir!");
-            }
-
-            repositorio.excluir(lote);
-
-            atualizarTabela();
-
-            visao.apresentarMensagem(
-                    "Item excluído com sucesso!");
-
-            visao.limparCampos();
-
-        } catch (ValidacaoException | DAOException e) {
-            visao.apresentarMensagem(e.getMessage());
-        }
-    }
-
-    private void atualizarTabela() {
-
-        try {
-
-            lista = repositorio.buscarTodos();
-
-            Collections.sort(lista);
-
-            visao.atualizarTabela(lista);
-
-        } catch (DAOException e) {
-            visao.apresentarMensagem(e.getMessage());
-        }
-    }
-
-    private void buscar() {
-
-        try {
-
-            String txt = visao.getBusca().toLowerCase();
-
-            lista = repositorio.buscarTodos();
-
-            List<ItemEstoque> filtrados = lista.stream()
-                    .filter(i -> i.getNome()
-                    .toLowerCase().contains(txt))
-                    .collect(Collectors.toList());
-
-            Collections.sort(filtrados);
-
-            visao.atualizarTabela(filtrados);
-
-        } catch (DAOException e) {
-            visao.apresentarMensagem(e.getMessage());
-        }
-    }
-
 }
+
 

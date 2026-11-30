@@ -240,9 +240,6 @@ public class MovimentacaoEstoqueVisao extends javax.swing.JFrame {
         BtnRegistrar.addActionListener(acao);
     }
 
-    public void addAcaoAtualizar(ActionListener acao) {
-        BtnAtualizar.addActionListener(acao);
-    }
 
     public void addAcaoItem(ActionListener acao) {
         CbItem.addActionListener(acao);
@@ -292,7 +289,6 @@ public class MovimentacaoEstoqueVisao extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         TabelaHistorico = new javax.swing.JTable();
         BtnRegistrar = new javax.swing.JButton();
-        BtnAtualizar = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -332,8 +328,6 @@ public class MovimentacaoEstoqueVisao extends javax.swing.JFrame {
         jScrollPane2.setViewportView(TabelaHistorico);
 
         BtnRegistrar.setText("Registrar");
-
-        BtnAtualizar.setText("Atualizar");
 
         jLabel1.setText("Item");
 
@@ -383,9 +377,7 @@ public class MovimentacaoEstoqueVisao extends javax.swing.JFrame {
                             .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(88, 88, 88)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(BtnRegistrar, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
-                            .addComponent(BtnAtualizar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(BtnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 347, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -425,10 +417,7 @@ public class MovimentacaoEstoqueVisao extends javax.swing.JFrame {
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(1, 1, 1)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(BtnRegistrar)
-                        .addGap(29, 29, 29)
-                        .addComponent(BtnAtualizar))
+                    .addComponent(BtnRegistrar)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -443,7 +432,6 @@ public class MovimentacaoEstoqueVisao extends javax.swing.JFrame {
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton BtnAtualizar;
     private javax.swing.JButton BtnRegistrar;
     private javax.swing.JComboBox<ItemEstoque> CbItem;
     private javax.swing.JComboBox<String> CbTipo;

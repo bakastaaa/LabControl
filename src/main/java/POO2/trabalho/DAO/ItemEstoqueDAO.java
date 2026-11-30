@@ -102,22 +102,6 @@ public class ItemEstoqueDAO implements ItemEstoqueRepositorio {
     }
 
     @Override
-    public boolean excluir(String lote) throws DAOException {
-
-        String sql = "DELETE FROM item_estoque WHERE lote=?";
-
-        try (Connection conexao = Conexao.conectar();
-             PreparedStatement comando = conexao.prepareStatement(sql)) {
-
-            comando.setString(1, lote);
-            return comando.executeUpdate() > 0;
-
-        } catch (Exception e) {
-            throw new DAOException("Erro ao excluir: " + e.getMessage());
-        }
-    }
-
-    @Override
     public List<ItemEstoque> buscarTodos() throws DAOException {
 
         List<ItemEstoque> lista = new ArrayList<>();

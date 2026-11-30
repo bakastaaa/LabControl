@@ -82,9 +82,6 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
         return CbTipoCategoria.getSelectedItem().toString();
     }
 
-    public String getBusca() {
-        return TxtBusca.getText();
-    }
     
   
     private void configurarComboBoxes() {
@@ -107,37 +104,33 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
             }
         });
 
-        TabelaEstoque.setDefaultRenderer(Object.class,
-            new DefaultTableCellRenderer() {
-                @Override
-                public java.awt.Component getTableCellRendererComponent(
-                    JTable tabela, Object valor, boolean selecionado,
-                    boolean foco, int linha, int coluna) {
+        TabelaEstoque.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+    @Override
+    public java.awt.Component getTableCellRendererComponent(
+            JTable tabela, Object valor, boolean selecionado,
+            boolean foco, int linha, int coluna) {
 
-                    java.awt.Component c =
-                        super.getTableCellRendererComponent(
-                            tabela, valor, selecionado, foco, linha, coluna);
+        super.getTableCellRendererComponent(
+                tabela, valor, selecionado, foco, linha, coluna);
 
-                    if (!selecionado) {
-                        String alerta = tabela.getValueAt(linha, 10).toString();
+        if (!selecionado) {
+            String alerta = tabela.getValueAt(linha, 10).toString();
 
-                        if (alerta.equals("Vencido")) {
-                            c.setBackground(Color.PINK);
-                        } else if (alerta.equals("Atenção")) {
-                            c.setBackground(Color.YELLOW);
-                        } else {
-                            c.setBackground(Color.WHITE);
-                        }
-                    }
+            if (alerta.equals("Vencido")) {
+                setBackground(Color.RED);
+            } 
+            else if (alerta.equals("Atenção")) {
+                setBackground(Color.YELLOW);
+            } 
+            else {
+                setBackground(Color.WHITE);
+            }
+        }
 
-                    return c;
-                }
-            });
+        return this;
     }
-    
-    
-    
-    
+});
+    }
     
       public void atualizarTabela(List<ItemEstoque> lista) {
         DefaultTableModel modelo =
@@ -162,10 +155,6 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
         }
     }
 
-        public int getLinhaSelecionada() {
-        return TabelaEstoque.getSelectedRow();
-    }
-
     public String getLoteSelecionado() {
         int linha = TabelaEstoque.getSelectedRow();
 
@@ -178,22 +167,6 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
 
      public void addAcaoCadastrar(ActionListener acao) {
         BtnCadastrar.addActionListener(acao);
-    }
-
-    public void addAcaoAtualizar(ActionListener acao) {
-        BtnAtualizar.addActionListener(acao);
-    }
-
-    public void addAcaoExcluir(ActionListener acao) {
-        BtnExcluir.addActionListener(acao);
-    }
-
-    public void addAcaoLimpar(ActionListener acao) {
-        BtnLimpar.addActionListener(acao);
-    }
-
-    public void addBusca(DocumentListener acao) {
-        TxtBusca.getDocument().addDocumentListener(acao);
     }
     
      public void addSelecaoTabela(ListSelectionListener acao) {
@@ -256,12 +229,7 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
         TxtEstoqueMinimo = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
         TxtLocal = new javax.swing.JTextField();
-        jLabel11 = new javax.swing.JLabel();
-        TxtBusca = new javax.swing.JTextField();
         BtnCadastrar = new javax.swing.JButton();
-        BtnAtualizar = new javax.swing.JButton();
-        BtnExcluir = new javax.swing.JButton();
-        BtnLimpar = new javax.swing.JButton();
         jLabel12 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -303,15 +271,7 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
 
         jLabel10.setText("Local de armazenamento");
 
-        jLabel11.setText("Busca");
-
         BtnCadastrar.setText("Cadastrar");
-
-        BtnAtualizar.setText("Atualizar");
-
-        BtnExcluir.setText("Excluir");
-
-        BtnLimpar.setText("Limpar");
 
         jLabel12.setText("Tabela Estoque");
 
@@ -322,10 +282,6 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(BtnCadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(16, 16, 16)
-                        .addComponent(BtnAtualizar, javax.swing.GroupLayout.DEFAULT_SIZE, 137, Short.MAX_VALUE))
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(TxtNome)
                     .addGroup(layout.createSequentialGroup()
@@ -357,19 +313,14 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
                     .addComponent(TxtFabricante, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4)
                     .addComponent(TxtLocal)
-                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(TxtBusca)
                     .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, 288, Short.MAX_VALUE)
                     .addComponent(TxtUnidade)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(BtnExcluir, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(BtnLimpar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 134, Short.MAX_VALUE)
+                    .addComponent(BtnCadastrar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 606, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(16, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 606, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -379,7 +330,7 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
                     .addComponent(jLabel1)
                     .addComponent(jLabel12))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(TxtNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -419,19 +370,9 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(TxtLocal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel11)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(TxtBusca, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(BtnCadastrar)
-                            .addComponent(BtnAtualizar))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(BtnExcluir)
-                            .addComponent(BtnLimpar)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(12, Short.MAX_VALUE))
+                        .addComponent(BtnCadastrar))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
 
         pack();
@@ -445,14 +386,10 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
      
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton BtnAtualizar;
     private javax.swing.JButton BtnCadastrar;
-    private javax.swing.JButton BtnExcluir;
-    private javax.swing.JButton BtnLimpar;
     private javax.swing.JComboBox<String> CbCategoria;
     private javax.swing.JComboBox<String> CbTipoCategoria;
     private javax.swing.JTable TabelaEstoque;
-    private javax.swing.JTextField TxtBusca;
     private javax.swing.JTextField TxtEstoqueMinimo;
     private javax.swing.JTextField TxtFabricante;
     private javax.swing.JTextField TxtLocal;
@@ -463,7 +400,6 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
     private javax.swing.JFormattedTextField TxtValidade;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

@@ -79,8 +79,6 @@ public class MovimentacaoControlador {
         
         visao.addAcaoRegistrar(e -> registrarMovimentacao());
 
-        visao.addAcaoAtualizar(e -> atualizarTela());
-
     }
 
     private void carregarItens() {

@@ -15,8 +15,6 @@ public interface ItemEstoqueRepositorio {
 
     boolean atualizar(ItemEstoque item) throws DAOException;
 
-    boolean excluir(String lote) throws DAOException;
-
     List<ItemEstoque> buscarTodos() throws DAOException;
 
     Set<String> buscarLotes() throws DAOException;
