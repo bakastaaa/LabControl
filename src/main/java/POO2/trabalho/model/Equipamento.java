@@ -13,9 +13,9 @@ public abstract class Equipamento {
     private String patrimonio;
     private String nome;
     private String fabricante;
-    private String status;
+ 
 
-    public Equipamento(int id, String patrimonio, String nome, String fabricante, String status)
+    public Equipamento(int id, String patrimonio, String nome, String fabricante)
             throws EquipamentosException {
         if (nome == null || nome.trim().isEmpty()) {
             throw new EquipamentosException("Preencha o nome do equipamento.");
@@ -31,7 +31,7 @@ public abstract class Equipamento {
         this.patrimonio = patrimonio;
         this.nome = nome;
         this.fabricante = fabricante;
-        this.status = status;
+       
     }
 
     public abstract String getTipo();
@@ -77,13 +77,7 @@ public void setFabricante(String fabricante) {
     this.fabricante = fabricante;
 }
 
-public String getStatus() {
-    return status;
-}
 
-public void setStatus(String status) {
-    this.status = status;
-}
 
     @Override
     public String toString() {
