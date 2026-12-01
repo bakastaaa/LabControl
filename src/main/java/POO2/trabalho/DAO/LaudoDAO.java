@@ -16,10 +16,6 @@ import java.util.List;
 
 public class LaudoDAO implements LaudoRepositorio {
 
-    public LaudoDAO() throws DAOException {
-        criarTabela();
-    }
-
     private void criarTabela() throws DAOException {
         String sql = "CREATE TABLE IF NOT EXISTS laudo ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -40,6 +36,7 @@ public class LaudoDAO implements LaudoRepositorio {
 
     @Override
     public boolean salvar(Laudo laudo) throws DAOException {
+        criarTabela();
         String sql = "INSERT INTO laudo (amostra_codigo, exame, resultado, observacoes, data) "
                 + "VALUES (?, ?, ?, ?, ?)";
 
@@ -68,6 +65,7 @@ public class LaudoDAO implements LaudoRepositorio {
 
     @Override
     public List<Laudo> listar() throws DAOException {
+        criarTabela();
         List<Laudo> laudos = new ArrayList<>();
         String sql = "SELECT * FROM laudo";
 

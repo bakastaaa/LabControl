@@ -13,19 +13,16 @@ import java.util.List;
 
 public class EquipamentoControlador {
 
-    private final ManterEquipamentosView visao;
-    private final EquipamentoRepositorio repositorio;
+    private  ManterEquipamentosView visao;
+    private  EquipamentoRepositorio repositorio;
     private Equipamento model;
 
     public EquipamentoControlador(ManterEquipamentosView visao, EquipamentoRepositorio repositorio) {
         this.visao = visao;
         this.repositorio = repositorio;
-
-        adicionarAcoesBotoes();
-        atualizarTabela();
     }
 
-    private void adicionarAcoesBotoes() {
+    public void adicionarAcoesBotoes() {
         visao.addAcaoSalvar(e -> salvarEquipamento());
     }
 
@@ -33,7 +30,7 @@ public class EquipamentoControlador {
     private void salvarEquipamento() {
         try {
             model = criarEquipamento();
-	// Verifica se o patrimônio já está cadastrado.
+	// Verifica se o patrimonio ja está cadastrado
             model.validarPatrimonio(repositorio.listar());
 
             repositorio.salvar(model);
@@ -47,44 +44,27 @@ public class EquipamentoControlador {
     }
 
     private Equipamento criarEquipamento() throws EquipamentosException {
-        String tipo = visao.getTipo();
-    
-        switch (tipo) {
-            case "Centrífuga":
-                return new Centrifuga(
-                        0,
-                        visao.getPatrimonio(),
-                        visao.getNomeEquipamento(),
-                        visao.getFabricante()
-                     
-                );
-            case "Microscópio":
-                return new Microscopio(
-                        0,
-                        visao.getPatrimonio(),
-                        visao.getNomeEquipamento(),
-                        visao.getFabricante()
-                        
-                );
-            case "Autoclave":
-                return new Autoclave(
-                        0,
-                        visao.getPatrimonio(),
-                        visao.getNomeEquipamento(),
-                        visao.getFabricante()
-                       
-                );
-            default:
-                throw new IllegalArgumentException("Tipo de equipamento inválido.");
-        }
-    }
+    String tipo = visao.getTipo();
+    String patrimonio = visao.getPatrimonio();
+    String nome = visao.getNomeEquipamento();
+    String fabricante = visao.getFabricante();
 
-    private void atualizarTabela() {
+    if ("Centrífuga".equals(tipo)) {
+        return new Centrifuga(0, patrimonio, nome, fabricante);
+    } else if ("Microscópio".equals(tipo)) {
+        return new Microscopio(0, patrimonio, nome, fabricante);
+    } else if ("Autoclave".equals(tipo)) {
+        return new Autoclave(0, patrimonio, nome, fabricante);
+    } else {
+        throw new IllegalArgumentException("Tipo de equipamento inválido.");
+    }
+}
+
+    public void atualizarTabela() {
         try {
             List<Equipamento> equipamentos = repositorio.listar();
 
        
-
             visao.atualizarTabela(equipamentos);
 
         } catch (DAOException e) {

@@ -2,14 +2,10 @@ package POO2.trabalho.visao;
 
 import POO2.trabalho.model.Amostra;
 import POO2.trabalho.model.Laudo;
-import java.awt.Component;
 import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import javax.swing.DefaultListCellRenderer;
-import javax.swing.JList;
 import javax.swing.JOptionPane;
-import javax.swing.JTextArea;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
 
@@ -21,6 +17,10 @@ public class ManterLaudosView extends javax.swing.JFrame {
         initComponents();
       
      
+    }
+
+    public void apresentarTela() {
+        setVisible(true);
     }
 
   
