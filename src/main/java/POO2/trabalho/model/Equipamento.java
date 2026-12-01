@@ -78,9 +78,4 @@ public void setFabricante(String fabricante) {
 }
 
 
-
-    @Override
-    public String toString() {
-    return patrimonio + " - " + nome;
-}
 }
