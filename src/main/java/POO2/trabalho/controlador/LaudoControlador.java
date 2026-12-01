@@ -2,7 +2,6 @@ package POO2.trabalho.controlador;
 
 import POO2.trabalho.exception.AmostraException;
 import POO2.trabalho.exception.DAOException;
-import POO2.trabalho.exception.EquipamentosException;
 import POO2.trabalho.exception.LaudoException;
 import POO2.trabalho.model.Amostra;
 import POO2.trabalho.model.Laudo;
@@ -67,13 +66,17 @@ public class LaudoControlador {
         int codigoAmostra = amostraSelecionada == null
                 ? 0
                 : amostraSelecionada.getCodigo();
+        String exame = visao.getExame();
+        String resultado = visao.getResultado();
+        String observacoes = visao.getObservacoes();
+
         // O ID do laudo começa em 0. O SQLite gera o ID definitivo ao salvar.
         model = new Laudo(
                 0,
                 codigoAmostra,
-                visao.getExame(),
-                visao.getResultado(),
-                visao.getObservacoes(),
+                exame,
+                resultado,
+                observacoes,
                 LocalDate.now()
         );
 
