@@ -8,8 +8,7 @@ package POO2.trabalho.model;
 
 import java.time.LocalDate;
 
-public abstract class ItemEstoque implements Alertavel,
-        Comparable<ItemEstoque> {
+public abstract class ItemEstoque implements Alertavel,Comparable<ItemEstoque> {
 
     public static final int DIAS_ALERTA = 30;
 

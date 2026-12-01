@@ -42,30 +42,9 @@ public class EstoqueControlador {
     private void adicionarAcoes() {
 
         visao.addAcaoCadastrar(e -> cadastrar());
-      
-        // Seleção da tabela
-        visao.addSelecaoTabela(e -> {
-            if (!e.getValueIsAdjusting()) {
-                visao.getLoteSelecionado();
-            }
-        });
-
-        // Validação ao sair do campo de validade
-        visao.addFocusValidade(new FocusAdapter() {
-
-            @Override
-            public void focusLost(FocusEvent e) {
-                try {
-                    converterData(visao.getValidade());
-                } catch (Exception ex) {
-                    visao.apresentarMensagem("Data inválida!");
-                }
-            }
-        });
     }
 
-    private LocalDate converterData(String data)
-            throws ParseException {
+    private LocalDate converterData(String data) throws ParseException {
 
         SimpleDateFormat formato =
                 new SimpleDateFormat("dd/MM/yyyy");

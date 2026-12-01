@@ -26,8 +26,7 @@ public class Reagentes extends ItemEstoque {
             return 2;
         }
 
-        if (getQuantidade() < getEstoqueMinimo() ||
-                !getValidade().isAfter(LocalDate.now().plusDays(DIAS_ALERTA))) {
+        if (getQuantidade() < getEstoqueMinimo() || !getValidade().isAfter(LocalDate.now().plusDays(DIAS_ALERTA))) {
             return 1;
         }
 

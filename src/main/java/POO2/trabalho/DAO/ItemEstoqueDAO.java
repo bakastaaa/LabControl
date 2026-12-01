@@ -4,8 +4,6 @@
  */
 package POO2.trabalho.DAO;
 
-
-
 import POO2.trabalho.conexao.Conexao;
 import POO2.trabalho.exception.DAOException;
 import POO2.trabalho.model.*;
@@ -59,12 +57,7 @@ public class ItemEstoqueDAO implements ItemEstoqueRepositorio {
             comando.setFloat(7, item.getEstoqueMinimo());
             comando.setString(8, item.getLocal());
             comando.setString(9, item.getCategoria());
-
-            if (item instanceof Reagentes) {
-                comando.setString(10, "Reagente");
-            } else {
-                comando.setString(10, "Insumo");
-            }
+            comando.setString(10, item instanceof Reagentes ? "Reagente" : "Insumo");
 
             comando.executeUpdate();
             return true;
@@ -105,7 +98,6 @@ public class ItemEstoqueDAO implements ItemEstoqueRepositorio {
     public List<ItemEstoque> buscarTodos() throws DAOException {
 
         List<ItemEstoque> lista = new ArrayList<>();
-
         String sql = "SELECT * FROM item_estoque";
 
         try (Connection conexao = Conexao.conectar();
@@ -113,33 +105,7 @@ public class ItemEstoqueDAO implements ItemEstoqueRepositorio {
              ResultSet resultado = comando.executeQuery()) {
 
             while (resultado.next()) {
-
-                int codigo = resultado.getInt("codigo");
-                String nome = resultado.getString("nome");
-                String fabricante = resultado.getString("fabricante");
-                String lote = resultado.getString("lote");
-                LocalDate validade =
-                        LocalDate.parse(resultado.getString("validade"));
-                float quantidade = resultado.getFloat("quantidade");
-                String unidade = resultado.getString("unidade");
-                float minimo = resultado.getFloat("estoqueMinimo");
-                String local = resultado.getString("local");
-                String categoria = resultado.getString("categoria");
-                String tipo = resultado.getString("tipo");
-
-                ItemEstoque item;
-
-                if (tipo.equals("Reagente")) {
-                    item = new Reagentes(codigo, nome, fabricante,
-                            lote, validade, quantidade, unidade,
-                            minimo, local, categoria);
-                } else {
-                    item = new Insumo(codigo, nome, fabricante,
-                            lote, validade, quantidade, unidade,
-                            minimo, local, categoria);
-                }
-
-                lista.add(item);
+                lista.add(criarItem(resultado));
             }
 
             Collections.sort(lista);
@@ -150,11 +116,33 @@ public class ItemEstoqueDAO implements ItemEstoqueRepositorio {
         }
     }
 
+    // Transforma a linha atual do banco em um Reagente ou Insumo
+    private ItemEstoque criarItem(ResultSet resultado) throws SQLException {
+
+        int codigo = resultado.getInt("codigo");
+        String nome = resultado.getString("nome");
+        String fabricante = resultado.getString("fabricante");
+        String lote = resultado.getString("lote");
+        LocalDate validade = LocalDate.parse(resultado.getString("validade"));
+        float quantidade = resultado.getFloat("quantidade");
+        String unidade = resultado.getString("unidade");
+        float minimo = resultado.getFloat("estoqueMinimo");
+        String local = resultado.getString("local");
+        String categoria = resultado.getString("categoria");
+
+        if (resultado.getString("tipo").equals("Reagente")) {
+            return new Reagentes(codigo, nome, fabricante, lote, validade,
+                    quantidade, unidade, minimo, local, categoria);
+        }
+
+        return new Insumo(codigo, nome, fabricante, lote, validade,
+                quantidade, unidade, minimo, local, categoria);
+    }
+
     @Override
     public Set<String> buscarLotes() throws DAOException {
 
         Set<String> lotes = new HashSet<>();
-
         String sql = "SELECT lote FROM item_estoque";
 
         try (Connection conexao = Conexao.conectar();
@@ -171,5 +159,4 @@ public class ItemEstoqueDAO implements ItemEstoqueRepositorio {
             throw new DAOException("Erro ao buscar lotes: " + e.getMessage());
         }
     }
-
 }

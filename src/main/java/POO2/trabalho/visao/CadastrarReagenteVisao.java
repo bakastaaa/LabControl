@@ -169,10 +169,6 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
         BtnCadastrar.addActionListener(acao);
     }
     
-     public void addSelecaoTabela(ListSelectionListener acao) {
-        TabelaEstoque.getSelectionModel()
-            .addListSelectionListener(acao);
-    }
 
     public void addFocusValidade(FocusListener acao) {
         TxtValidade.addFocusListener(acao);
@@ -240,7 +236,7 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
 
         jLabel3.setText("Lote");
 
-        TxtValidade.setText("__/__/____");
+        TxtValidade.addActionListener(this::TxtValidadeActionPerformed);
 
         jLabel4.setText("Validade");
 
@@ -296,26 +292,26 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
                                         .addGap(0, 0, Short.MAX_VALUE)))
                                 .addGap(18, 18, 18))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(TxtValidade)
-                                .addGap(18, 18, 18))
-                            .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(TxtValidade)
+                                .addGap(18, 18, 18)))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(CbTipoCategoria, 0, 135, Short.MAX_VALUE)
                             .addComponent(TxtLote)
-                            .addComponent(TxtQuantidade)
                             .addComponent(jLabel5)
                             .addComponent(TxtEstoqueMinimo)
                             .addComponent(jLabel9)
-                            .addComponent(jLabel7)))
+                            .addComponent(jLabel7)
+                            .addComponent(TxtQuantidade, javax.swing.GroupLayout.Alignment.TRAILING)))
                     .addComponent(TxtFabricante, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4)
                     .addComponent(TxtLocal)
                     .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, 288, Short.MAX_VALUE)
-                    .addComponent(TxtUnidade)
-                    .addComponent(BtnCadastrar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(BtnCadastrar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(TxtUnidade, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 606, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -381,6 +377,10 @@ public class CadastrarReagenteVisao extends javax.swing.JFrame {
     private void TxtEstoqueMinimoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtEstoqueMinimoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_TxtEstoqueMinimoActionPerformed
+
+    private void TxtValidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtValidadeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtValidadeActionPerformed
 
 
      

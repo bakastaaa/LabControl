@@ -22,7 +22,6 @@ public class MovimentacaoDAO {
     }
 
     private void criarTabela() {
-
         String sql = "CREATE TABLE IF NOT EXISTS movimentacao ("
                 + "codigo INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "codigoItem INTEGER,"
@@ -31,7 +30,7 @@ public class MovimentacaoDAO {
                 + "quantidade INTEGER,"
                 + "responsavel VARCHAR(50),"
                 + "motivo VARCHAR(100),"
-                + "data VARCHAR(10))";
+                + "data VARCHAR(30))";
 
         try (Connection conexao = Conexao.conectar();
              Statement comando = conexao.createStatement()) {
@@ -43,143 +42,86 @@ public class MovimentacaoDAO {
         }
     }
 
-    public boolean registrar(ItemEstoque item,
-            Movimentacao movimentacao)
+    public boolean registrar(ItemEstoque item, Movimentacao movimentacao)
             throws DAOException, EstoqueInsuficienteException {
 
-        String sqlBuscar =
-                "SELECT quantidade FROM item_estoque WHERE codigo=?";
+        try (Connection conexao = Conexao.conectar()) {
 
-        String sqlAtualizar =
-                "UPDATE item_estoque SET quantidade=? WHERE codigo=?";
+            float saldo = buscarSaldo(conexao, item.getCodigo());
+            float quantidade = movimentacao.getQuantidade();
 
-        String sqlInserir =
-                "INSERT INTO movimentacao "
+            if (movimentacao.getTipo().equals("Entrada")) {
+                saldo = saldo + quantidade;
+            } else {
+                if (quantidade > saldo) {
+                    throw new EstoqueInsuficienteException(
+                            "Estoque insuficiente! Saldo atual: " + saldo);
+                }
+                saldo = saldo - quantidade;
+            }
+
+            atualizarSaldo(conexao, item.getCodigo(), saldo);
+            inserir(conexao, item, movimentacao);
+            return true;
+
+        } catch (EstoqueInsuficienteException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new DAOException("Erro na movimentação: " + e.getMessage());
+        }
+    }
+
+    private float buscarSaldo(Connection conexao, int codigoItem)
+            throws SQLException {
+
+        String sql = "SELECT quantidade FROM item_estoque WHERE codigo=?";
+
+        try (PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setInt(1, codigoItem);
+            ResultSet resultado = comando.executeQuery();
+
+            if (!resultado.next()) {
+                throw new SQLException("Item não encontrado!");
+            }
+            return resultado.getFloat("quantidade");
+        }
+    }
+
+    private void atualizarSaldo(Connection conexao, int codigoItem, float saldo)
+            throws SQLException {
+
+        String sql = "UPDATE item_estoque SET quantidade=? WHERE codigo=?";
+
+        try (PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setFloat(1, saldo);
+            comando.setInt(2, codigoItem);
+            comando.executeUpdate();
+        }
+    }
+
+    private void inserir(Connection conexao, ItemEstoque item,
+            Movimentacao movimentacao) throws SQLException {
+
+        String sql = "INSERT INTO movimentacao "
                 + "(codigoItem, nomeItem, tipo, quantidade, "
                 + "responsavel, motivo, data) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-        Connection conexao = null;
-
-        try {
-
-            conexao = Conexao.conectar();
-
-            if (conexao == null) {
-                throw new SQLException("Não foi possível conectar ao banco.");
-            }
-
-            conexao.setAutoCommit(false);
-
-            float saldo;
-
-            // Buscar saldo atual
-
-            try (PreparedStatement comando =
-                    conexao.prepareStatement(sqlBuscar)) {
-
-                comando.setInt(1, item.getCodigo());
-
-                try (ResultSet resultado = comando.executeQuery()) {
-
-                    if (!resultado.next()) {
-                        throw new SQLException("Item não encontrado!");
-                    }
-
-                    saldo = resultado.getFloat("quantidade");
-                }
-            }
-
-            float novoSaldo;
-
-            if (movimentacao.getTipo().equals("Entrada")) {
-
-                novoSaldo = saldo + movimentacao.getQuantidade();
-
-            } else {
-
-                if (movimentacao.getQuantidade() > saldo) {
-
-                    throw new EstoqueInsuficienteException(
-                            "Estoque insuficiente! Saldo atual: " + saldo);
-                }
-
-                novoSaldo = saldo - movimentacao.getQuantidade();
-            }
-
-            // Atualizar estoque
-
-            try (PreparedStatement comando =
-                    conexao.prepareStatement(sqlAtualizar)) {
-
-                comando.setFloat(1, novoSaldo);
-                comando.setInt(2, item.getCodigo());
-
-                comando.executeUpdate();
-            }
-
-            // Inserir movimentação
-
-            try (PreparedStatement comando =
-                    conexao.prepareStatement(sqlInserir)) {
-
-                comando.setInt(1, item.getCodigo());
-                comando.setString(2, item.getNome());
-                comando.setString(3, movimentacao.getTipo());
-                comando.setInt(4, movimentacao.getQuantidade());
-                comando.setString(5, movimentacao.getResponsavel());
-                comando.setString(6, movimentacao.getMotivo());
-                comando.setString(7,
-                        movimentacao.getData().toString());
-
-                comando.executeUpdate();
-            }
-
-            conexao.commit();
-
-            return true;
-
-        } catch (EstoqueInsuficienteException e) {
-
-            rollback(conexao);
-            throw e;
-
-        } catch (Exception e) {
-
-            rollback(conexao);
-
-            throw new DAOException(
-                    "Erro na movimentação: " + e.getMessage());
-
-        } finally {
-
-            try {
-                if (conexao != null) {
-                    conexao.setAutoCommit(true);
-                    conexao.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+        try (PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setInt(1, item.getCodigo());
+            comando.setString(2, item.getNome());
+            comando.setString(3, movimentacao.getTipo());
+            comando.setInt(4, movimentacao.getQuantidade());
+            comando.setString(5, movimentacao.getResponsavel());
+            comando.setString(6, movimentacao.getMotivo());
+            comando.setString(7, movimentacao.getData().toString());
+            comando.executeUpdate();
         }
     }
 
-    private void rollback(Connection conexao) {
-
-        try {
-            if (conexao != null) {
-                conexao.rollback();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public List<Movimentacao> buscarHistorico()
-            throws DAOException {
+    public List<Movimentacao> buscarHistorico() throws DAOException {
 
         List<Movimentacao> lista = new ArrayList<>();
-
         String sql = "SELECT * FROM movimentacao ORDER BY codigo DESC";
 
         try (Connection conexao = Conexao.conectar();
@@ -187,8 +129,7 @@ public class MovimentacaoDAO {
              ResultSet resultado = comando.executeQuery()) {
 
             while (resultado.next()) {
-
-                Movimentacao m = new Movimentacao(
+                lista.add(new Movimentacao(
                         resultado.getInt("codigo"),
                         resultado.getInt("codigoItem"),
                         resultado.getString("nomeItem"),
@@ -197,17 +138,12 @@ public class MovimentacaoDAO {
                         resultado.getString("responsavel"),
                         resultado.getString("motivo"),
                         LocalDateTime.parse(resultado.getString("data"))
-                );
-
-                lista.add(m);
+                ));
             }
-
             return lista;
 
         } catch (Exception e) {
-            throw new DAOException(
-                    "Erro ao buscar histórico: " + e.getMessage());
+            throw new DAOException("Erro ao buscar histórico: " + e.getMessage());
         }
     }
-
 }
