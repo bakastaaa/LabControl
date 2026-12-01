@@ -28,17 +28,14 @@ public class LaudoControlador {
         this.visao = visao;
         this.amostraRepositorio = amostraRepositorio;
         this.laudoRepositorio = laudoRepositorio;
-
-        adicionarAcoesBotoes();
-        carregarDados();
     }
 
-    private void adicionarAcoesBotoes() {
+    public void adicionarAcoesBotoes() {
       visao.adicionarAcaoBtnGerarLaudo(e -> emitirLaudo());
  visao.adicionarAcaoBtnVisualizarLaudo(e -> visualizarLaudo());
     }
 
-    private void carregarDados() {
+    public void carregarDados() {
     try {
         List<Amostra> amostras = amostraRepositorio.buscarTodasAmostras();
         visao.carregarAmostras(amostras);

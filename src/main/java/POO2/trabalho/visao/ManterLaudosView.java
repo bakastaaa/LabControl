@@ -23,6 +23,10 @@ public class ManterLaudosView extends javax.swing.JFrame {
      
     }
 
+    public void apresentarTela() {
+        setVisible(true);
+    }
+
   
 
     public Amostra getAmostraSelecionada() {

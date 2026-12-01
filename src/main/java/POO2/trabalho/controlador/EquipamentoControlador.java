@@ -20,12 +20,9 @@ public class EquipamentoControlador {
     public EquipamentoControlador(ManterEquipamentosView visao, EquipamentoRepositorio repositorio) {
         this.visao = visao;
         this.repositorio = repositorio;
-
-        adicionarAcoesBotoes();
-        atualizarTabela();
     }
 
-    private void adicionarAcoesBotoes() {
+    public void adicionarAcoesBotoes() {
         visao.addAcaoSalvar(e -> salvarEquipamento());
     }
 
@@ -79,7 +76,7 @@ public class EquipamentoControlador {
         }
     }
 
-    private void atualizarTabela() {
+    public void atualizarTabela() {
         try {
             List<Equipamento> equipamentos = repositorio.listar();
 

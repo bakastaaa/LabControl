@@ -13,6 +13,10 @@ public class ManterEquipamentosView extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
+    public void apresentarTela() {
+        setVisible(true);
+    }
+
     public String getNomeEquipamento() {
         return txtNome.getText().trim();
     }

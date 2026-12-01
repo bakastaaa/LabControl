@@ -12,9 +12,7 @@ import POO2.trabalho.controlador.EstoqueControlador;
 import POO2.trabalho.controlador.LaudoControlador;
 import POO2.trabalho.controlador.MovimentacaoControlador;
 import POO2.trabalho.controlador.TriagemControlador;
-import POO2.trabalho.exception.DAOException;
 import POO2.trabalho.repositorio.ItemEstoqueRepositorio;
-import javax.swing.JOptionPane;
 
 public class TelaInicial extends javax.swing.JFrame {
 
@@ -65,25 +63,21 @@ public class TelaInicial extends javax.swing.JFrame {
     }
 
     private void abrirEquipamentos() {
-        try {
-            ManterEquipamentosView tela = new ManterEquipamentosView();
-            tela.setLocationRelativeTo(this);
-            new EquipamentoControlador(tela, new EquipamentoDAO());
-            tela.setVisible(true);
-        } catch (DAOException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage());
-        }
+        ManterEquipamentosView tela = new ManterEquipamentosView();
+        EquipamentoControlador ctl = new EquipamentoControlador(tela, new EquipamentoDAO());
+        ctl.adicionarAcoesBotoes();
+        ctl.atualizarTabela();
+        tela.setLocationRelativeTo(this);
+        tela.apresentarTela();
     }
 
     private void abrirLaudos() {
-        try {
-            ManterLaudosView tela = new ManterLaudosView();
-            tela.setLocationRelativeTo(this);
-            new LaudoControlador(tela, amostras, new LaudoDAO());
-            tela.setVisible(true);
-        } catch (DAOException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage());
-        }
+        ManterLaudosView tela = new ManterLaudosView();
+        LaudoControlador ctl = new LaudoControlador(tela, amostras, new LaudoDAO());
+        ctl.adicionarAcoesBotoes();
+        ctl.carregarDados();
+        tela.setLocationRelativeTo(this);
+        tela.apresentarTela();
     }
 
     @SuppressWarnings("unchecked")

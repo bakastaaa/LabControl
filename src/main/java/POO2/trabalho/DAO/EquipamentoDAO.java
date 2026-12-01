@@ -18,10 +18,6 @@ import java.util.List;
 
 public class EquipamentoDAO implements EquipamentoRepositorio {
 
-    public EquipamentoDAO() throws DAOException {
-        criarTabela();
-    }
-
     private void criarTabela() throws DAOException {
         String sql = "CREATE TABLE IF NOT EXISTS equipamento ("
         + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -40,6 +36,7 @@ public class EquipamentoDAO implements EquipamentoRepositorio {
 
     @Override
     public boolean salvar(Equipamento equipamento) throws DAOException {
+        criarTabela();
         String sql = "INSERT INTO equipamento (patrimonio, nome, fabricante, tipo) "
                 + "VALUES (?, ?, ?, ?)";
 
@@ -65,6 +62,7 @@ public class EquipamentoDAO implements EquipamentoRepositorio {
 
     @Override
 public List<Equipamento> listar() throws DAOException {
+    criarTabela();
     List<Equipamento> equipamentos = new ArrayList<>();
     String sql = "SELECT * FROM equipamento";
 
